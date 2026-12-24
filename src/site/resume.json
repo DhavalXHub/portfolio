@@ -1,0 +1,71 @@
+{
+  "pages": [
+    {
+      "width": 1800,
+      "height": 2329,
+      "links": [
+        {
+          "href": "mailto:dhavalt840@gmail.com",
+          "text": "dhavalt840@gmail.com",
+          "box": [
+            42.18,
+            7.04,
+            15.57,
+            1.38
+          ]
+        },
+        {
+          "href": "https://www.linkedin.com/in/dhaval-thakor-b8a416320",
+          "text": "LinkedIn",
+          "box": [
+            58.66,
+            7.04,
+            5.94,
+            1.38
+          ]
+        },
+        {
+          "href": "https://github.com/DhavalXHub",
+          "text": "GitHub",
+          "box": [
+            65.51,
+            7.04,
+            4.95,
+            1.38
+          ]
+        },
+        {
+          "href": "https://fit-line-main.vercel.app/",
+          "text": "Live",
+          "box": [
+            55.37,
+            32.26,
+            2.94,
+            1.64
+          ]
+        },
+        {
+          "href": "https://academix-d6jk.onrender.com/",
+          "text": "Live",
+          "box": [
+            55.62,
+            39.18,
+            2.94,
+            1.64
+          ]
+        },
+        {
+          "href": "https://github.com/DhavalXHub/paventra-road-intelligence",
+          "text": "Code",
+          "box": [
+            72.83,
+            46.1,
+            3.59,
+            1.64
+          ]
+        }
+      ],
+      "text": "Dhaval Thakor +91 8320877620 | dhavalt840@gmail.com | LinkedIn | GitHub SUMMARY Computer Science Engineering student specializing in AI & ML with hands-on experience in full-stack web development. Builds and deploys AI-powered features inside real applications, with a focus on retrieval-grounded LLM workflows, computer vision, and human review of AI output. Knowledge of Machine Learning, Deep Learning, NLP, Generative AI, and RAG. EDUCATION Adani University Ahmedabad, India B.Tech in Computer Science Engineering (AI & ML) | CGPA: 7.78 2023 – 2027 Senior Secondary (12th) 2023 Bright International School, Gandhinagar | Percentage: 63% Secondary (10th) 2021 Bright International School, Gandhinagar | Percentage: 88% PROJECTS FitLine – AI Fitness Web App | React, TypeScript, Tailwind CSS, Firebase | Live 2025 • Built a fitness platform featuring personalized workouts and real-time progress tracking with a responsive React and Tailwind interface. • Integrated Firebase Authentication and database; implemented data fetching, state management, and form validation using React Query, React Hook Form, and Zod. Academix ERP & GenQuiz 2.0 | MERN, Socket.IO, Python, FastAPI, LLMs | Live 2026 • Developed a College ERP with Student, Faculty, and Admin portals featuring authentication, role-based access, QR attendance, assignments, quizzes, analytics, and real-time notifications. • Developed GenQuiz 2.0, an AI quiz generator that creates MCQs from PDFs using BM25 retrieval, MMR, and LLMs. • Integrated GenQuiz into Academix as a FastAPI service, with faculty review and approval before AI questions are published. Paventra – Road Damage Intelligence System | Python, FastAPI, React, PostgreSQL, YOLO, Docker | Code 2026 • Built a road-damage reporting platform where YOLOv8 detects potholes and cracks in citizen photos and a fuzzy-logic engine scores repair priority with a readable explanation. • Added a coordinator dashboard with map, duplicate-report detection, repair-team workflow and role-based access; runs in Docker with PostgreSQL. RELEVANT COURSEWORK Machine Learning, Deep Learning, NLP, Generative AI, Data Structures and Algorithms, DBMS, Operating Systems, Computer Networks, Object-Oriented Programming TECHNICAL SKILLS Languages: Python, JavaScript, TypeScript, SQL AI/ML: Machine Learning, Deep Learning, NLP, Generative AI, RAG, Transformers, LoRA Fine-Tuning Computer Vision: YOLO, OpenCV Frontend: React.js, Tailwind CSS, HTML5, CSS3 Backend: Node.js, Express.js, FastAPI, REST APIs, JWT Authentication, Socket.IO Databases: MongoDB, PostgreSQL, SQLite AI Technologies: LLMs, BM25, MMR, Prompt Engineering, PDF Processing Tools: Git, GitHub, Docker, Postman, Render, VS Code INTERESTS AI/ML Applications, Computer Vision, Generative AI, Backend Development, Scalable Systems, Cloud Technologies"
+    }
+  ]
+}
