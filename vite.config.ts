@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { WORLDS } from './src/site/work';
+import { WORLDS } from './src/site/work.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -20,6 +20,7 @@ function linkPreviews(origin: string): Plugin {
       const source = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
       const absolute = (html: string) => html.replace(/content="(\/og\/[^"]+)"/g, `content="${origin}$1"`);
       const pages = [
+        { dir: 'recruiter', title: 'For recruiters | Dhaval Thakor', text: 'Dhaval Thakor in 60 seconds: best projects, skills and contact details.', alt: '', image: '/og/home.png' },
         { dir: 'resume', title: 'Resume | Dhaval Thakor', text: 'Read or download Dhaval Thakor’s resume.', alt: '', image: '/og/home.png' },
         ...WORLDS.map((w) => ({
           dir: `projects/${w.slug}`,

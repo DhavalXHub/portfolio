@@ -47,6 +47,7 @@ export function Contact() {
       });
       if (!res.ok) throw new Error(String(res.status));
       setValues(EMPTY);
+      opened.current = Date.now();
       setStatus('Sent. Thank you, I’ll reply by email.');
       trackEvent('contact_interaction', { action: 'form_submit' });
     } catch {

@@ -40,7 +40,7 @@ function Project({ world }: { world: World }) {
           <div className="project-intro">
             <p className="lead">{world.intro}</p>
             <div className="links">
-              {world.live ? <a className="button" href={world.live}>Open the live app</a> : null}
+              {world.live ? <a className="button" href={world.live}>{world.liveLabel ?? 'Open the live app'}</a> : null}
               {world.video ? <a className="button" href={world.video}>Watch the walkthrough</a> : null}
               <a className="button" href={world.code}>Read the code</a>
             </div>

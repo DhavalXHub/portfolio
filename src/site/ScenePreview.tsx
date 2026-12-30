@@ -40,6 +40,7 @@ export function ScenePreview({ id, seed }: { id: WorldId; seed: number }) {
     const draw = () => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
+      if (!w || !h) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const cw = Math.round(w * dpr);
       const ch = Math.round(h * dpr);

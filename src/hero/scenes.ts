@@ -270,4 +270,180 @@ const barbell: Scene = (c, w, h, { t, a, seed }) => {
   }
 };
 
-export const SCENES: Record<WorldId, Scene> = { fitline: barbell, paventra: road, genquiz: page, academix: register, movie: cinema };
+/** Voice search wave paired with live internship listing bars. */
+const voiceSearch: Scene = (c, w, h, { t, a, p, seed }) => {
+  c.fillStyle = '#2b2112';
+  c.fillRect(0, 0, w, h);
+  const bars = 26;
+  const barW = Math.max(3, (w * 0.34) / bars - 3);
+  const waveLeft = 18;
+  for (let i = 0; i < bars; i++) {
+    const wave = Math.sin(i * 0.55 - t * 3.4 * (0.2 + a) + seed) * 0.5 + 0.5;
+    const boost = p ? Math.max(0, 1 - Math.abs(p.x - (waveLeft + i * (barW + 3))) / 60) * 0.5 : 0;
+    const bh = Math.max(8, (0.16 + 0.52 * wave * (0.35 + a * 0.65) + boost) * (h * 0.68));
+    c.fillStyle = i % 5 === 0 || boost > 0.2 ? '#e3c58c' : 'rgba(227,197,140,.34)';
+    c.beginPath();
+    c.roundRect(waveLeft + i * (barW + 3), (h - bh) / 2, barW, bh, 2);
+    c.fill();
+  }
+  const cardX = Math.max(w * 0.42, waveLeft + bars * (barW + 3) + 12);
+  const cardW = w - cardX - 16;
+  if (cardW > 70) {
+    const rows = 3;
+    const rh = Math.min(38, (h - 36) / rows);
+    const gap = 8;
+    const top = (h - (rows * rh + (rows - 1) * gap)) / 2;
+    for (let i = 0; i < rows; i++) {
+      const y = top + i * (rh + gap) - a * i * 1.5;
+      const topPick = i === 0;
+      c.fillStyle = topPick ? '#e3c58c' : '#3a2e1b';
+      c.beginPath();
+      c.roundRect(cardX, y, cardW, rh, 4);
+      c.fill();
+      c.fillStyle = topPick ? '#241b0e' : 'rgba(244,239,228,.72)';
+      c.fillRect(cardX + 10, y + rh * 0.34, cardW * (0.58 - i * 0.08), 5);
+      c.fillStyle = topPick ? 'rgba(36,27,14,.5)' : 'rgba(207,196,173,.35)';
+      c.fillRect(cardX + 10, y + rh * 0.62, cardW * 0.34, 4);
+    }
+  }
+};
+
+/** Research paper lines with retrieved citations glowing in mint. */
+const citations: Scene = (c, w, h, { t, a, p, seed }) => {
+  c.fillStyle = '#102a2d';
+  c.fillRect(0, 0, w, h);
+  const rowH = 18;
+  const rows = Math.floor((h - 24) / rowH);
+  const top = (h - rows * rowH) / 2;
+  const focus = p ? Math.floor((p.y - top) / rowH) : Math.floor((t * 1.4 + seed) % Math.max(1, rows));
+  for (let i = 0; i < rows; i++) {
+    const y = top + i * rowH;
+    const hit = i === focus || (a > 0.2 && i === (focus + 2) % rows);
+    const len = w * (0.52 + rand(i * 7 + seed) * 0.32);
+    c.fillStyle = '#19383c';
+    c.fillRect(18, y + 4, len, 7);
+    if (hit) {
+      const spanX = 18 + rand(i * 11 + seed) * (len * 0.35);
+      const spanW = Math.min(len * 0.45, w - spanX - 58);
+      c.fillStyle = `rgba(183,216,212,${0.32 + a * 0.58})`;
+      c.beginPath();
+      c.roundRect(spanX, y + 1, Math.max(24, spanW), 13, 3);
+      c.fill();
+      if (a > 0.25 && w > 180) {
+        c.fillStyle = '#b7d8d4';
+        c.beginPath();
+        c.roundRect(w - 48, y, 32, 15, 3);
+        c.fill();
+        c.fillStyle = '#0e2326';
+        c.font = `700 10px ${FONT}`;
+        c.textBaseline = 'middle';
+        c.fillText(`p.${i + 2}`, w - 41, y + 7.5);
+      }
+    }
+  }
+};
+
+/** Meeting transcript notes distilled into approved action checkboxes. */
+const actions: Scene = (c, w, h, { t, a, p, seed }) => {
+  c.fillStyle = '#1f2430';
+  c.fillRect(0, 0, w, h);
+  const rows = 4;
+  const rowH = Math.min(28, (h - 28) / rows);
+  const gap = 7;
+  const top = (h - (rows * rowH + (rows - 1) * gap)) / 2;
+  const active = Math.floor((t * 1.1 + seed) % rows);
+  for (let i = 0; i < rows; i++) {
+    const y = top + i * (rowH + gap);
+    const hover = p ? p.y >= y && p.y <= y + rowH : i === active;
+    const checked = a > 0.25 ? i <= active || hover : rand(i + seed) > 0.45;
+    c.fillStyle = '#2b3141';
+    c.beginPath();
+    c.roundRect(18, y, w - 36, rowH, 4);
+    c.fill();
+    const box = rowH - 12;
+    const bx = 26;
+    const by = y + 6;
+    c.fillStyle = checked ? '#c6cde0' : 'rgba(198,205,224,.22)';
+    c.beginPath();
+    c.roundRect(bx, by, box, box, 3);
+    c.fill();
+    if (checked) {
+      c.strokeStyle = '#1a1f2a';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(bx + box * 0.24, by + box * 0.52);
+      c.lineTo(bx + box * 0.44, by + box * 0.72);
+      c.lineTo(bx + box * 0.76, by + box * 0.3);
+      c.stroke();
+    }
+    const lineW = Math.max(40, (w - bx - box - 58) * (0.55 + rand(i * 5 + seed) * 0.35));
+    c.fillStyle = checked ? '#eef0f4' : 'rgba(238,240,244,.5)';
+    c.fillRect(bx + box + 10, y + rowH * 0.42, lineW, 5);
+  }
+};
+
+/** Failing tests turning to passed ones, then a second machine repeating them. */
+const proof: Scene = (c, w, h, { t, a, p, seed }) => {
+  c.fillStyle = '#1d1a33';
+  c.fillRect(0, 0, w, h);
+  const cols = Math.max(8, Math.floor((w - 36) / 22));
+  const step = (w - 36) / cols;
+  const size = Math.min(14, step - 6);
+  const sweep = p ? (p.x - 18) / step : ((t * (1 + a * 4) + seed) % (cols + 6)) - 1;
+  for (let row = 0; row < 2; row++) {
+    const y = h / 2 + (row ? 6 : -6 - size);
+    for (let i = 0; i < cols; i++) {
+      const passed = i < sweep - row * 3;
+      const x = 18 + i * step;
+      c.fillStyle = passed ? '#c9c3e8' : 'rgba(201,195,232,.16)';
+      c.beginPath();
+      c.roundRect(x, y, size, size, 3);
+      c.fill();
+      if (!passed) continue;
+      c.strokeStyle = '#1d1a33';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(x + size * 0.24, y + size * 0.52);
+      c.lineTo(x + size * 0.44, y + size * 0.72);
+      c.lineTo(x + size * 0.76, y + size * 0.3);
+      c.stroke();
+    }
+  }
+};
+
+/** A training loss curve falling, point by point. */
+const training: Scene = (c, w, h, { t, a, p, seed }) => {
+  c.fillStyle = '#2e1a12';
+  c.fillRect(0, 0, w, h);
+  const left = 18;
+  const span = w - 36;
+  const top = h * 0.16;
+  const tall = h * 0.68;
+  c.fillStyle = 'rgba(226,172,139,.14)';
+  for (let i = 0; i < 4; i++) c.fillRect(left, top + (tall / 3) * i, span, 1);
+  const at = (u: number) =>
+    top + tall * (1 - (0.1 + 0.85 * Math.pow(1 + u * 9, -0.75))) + Math.sin(u * 61 + seed + t * (0.6 + a * 2)) * (1 - u) * h * 0.045;
+  c.strokeStyle = '#e2ac8b';
+  c.lineWidth = 2;
+  c.beginPath();
+  for (let x = 0; x <= span; x += 3) c[x ? 'lineTo' : 'moveTo'](left + x, at(x / span));
+  c.stroke();
+  const u = p ? Math.min(1, Math.max(0, (p.x - left) / span)) : (t * (0.08 + a * 0.3) + rand(seed)) % 1;
+  c.fillStyle = '#f5e9e1';
+  c.beginPath();
+  c.arc(left + u * span, at(u), 4 + a * 2, 0, Math.PI * 2);
+  c.fill();
+};
+
+export const SCENES: Record<WorldId, Scene> = {
+  provefix: proof,
+  personalgpt: training,
+  rolevani: voiceSearch,
+  countercite: citations,
+  meetings: actions,
+  fitline: barbell,
+  paventra: road,
+  genquiz: page,
+  academix: register,
+  movie: cinema,
+};

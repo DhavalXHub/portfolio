@@ -26,7 +26,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const typing = (e.target as HTMLElement).closest('input, textarea, select');
+      const typing = e.target instanceof Element && Boolean(e.target.closest('input, textarea, select'));
       if (e.key === 'Escape') setInspect(false);
       else if (e.key.toLowerCase() === 'i' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) setInspect((v) => !v);
     };

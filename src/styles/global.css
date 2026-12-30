@@ -20,6 +20,8 @@
 }
 /* Each project keeps one deep colour of its own. */
 [data-world] { --bg: #1a1c20; --fg: #f0f0f1; --soft: #b6bac0; --accent: #e6e7e9; --on-accent: #1a1c20; --panel: #25282d; --on-panel: #f0f0f1; }
+[data-world='provefix'] { --bg: #1d1a33; --fg: #efeef7; --soft: #bcb8d4; --accent: #c9c3e8; --on-accent: #1d1a33; --panel: #2a2647; --on-panel: #efeef7; }
+[data-world='personalgpt'] { --bg: #2e1a12; --fg: #f5e9e1; --soft: #d3b8a9; --accent: #e2ac8b; --on-accent: #2e1a12; --panel: #3f261b; --on-panel: #f5e9e1; }
 [data-world='rolevani'] { --bg: #2b2112; --fg: #f4efe4; --soft: #cfc4ad; --accent: #e3c58c; --on-accent: #241b0e; --panel: #3a2e1b; --on-panel: #f4efe4; }
 [data-world='countercite'] { --bg: #102a2d; --fg: #eaf2f1; --soft: #b0c6c5; --accent: #b7d8d4; --on-accent: #0e2326; --panel: #19383c; --on-panel: #eaf2f1; }
 [data-world='meetings'] { --bg: #1f2430; --fg: #eef0f4; --soft: #b9bfcc; --accent: #c6cde0; --on-accent: #1a1f2a; --panel: #2b3141; --on-panel: #eef0f4; }
@@ -94,12 +96,12 @@
 .travel-sheet { position: fixed; inset: 0; z-index: 80; visibility: hidden; pointer-events: none; }
 
 /* Headings that light passes over */
-.stretch { font: 500 1rem/1.04 'Ysabeau Variable', sans-serif; font-size: min(6rem, calc(var(--cw) / (var(--len) * 0.56))); letter-spacing: -0.015em; font-variant-numeric: lining-nums; padding-bottom: 0.24em; margin-bottom: -0.24em; }
+.stretch { width: fit-content; max-width: 100%; font: 500 1rem/1.04 'Ysabeau Variable', sans-serif; font-size: min(6rem, calc(var(--cw) / (var(--len) * 0.56))); letter-spacing: -0.015em; font-variant-numeric: lining-nums; padding-bottom: 0.24em; margin-bottom: -0.24em; }
 .stretch span { display: block; width: fit-content; white-space: nowrap; }
 @keyframes light { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .stretch { mask: linear-gradient(100deg, #000 42%, rgba(0, 0, 0, 0.14) 58%) 0 0 / 260% 100% no-repeat; }
-  .stretch[data-load='true'] { animation: light 1.5s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+  .stretch { mask: linear-gradient(100deg, #000 42%, rgba(0, 0, 0, 0.22) 58%) 0 0 / 260% 100% no-repeat; }
+  .stretch[data-load='true'] { animation: light 0.9s var(--out) backwards; }
   @supports (animation-timeline: view()) {
     .stretch:not([data-load='true']) { animation: light linear both; animation-timeline: view(); animation-range: entry 20% cover 46%; }
   }

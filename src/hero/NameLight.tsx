@@ -164,7 +164,7 @@ export function NameLight() {
     };
     const build = () => {
       const box = canvas.getBoundingClientRect();
-      if (!box.width || (Math.abs(box.width - W) < 1 && Math.abs(box.height - H) < 1)) return;
+      if (!box.width || !box.height || (Math.abs(box.width - W) < 1 && Math.abs(box.height - H) < 1)) return;
       W = box.width;
       H = box.height;
       const { px, w, h, fs, letter: size } = drawName(W, H);

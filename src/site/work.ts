@@ -16,7 +16,7 @@ import type { CSSProperties } from 'react';
  *     colors: { bg: '#0e7c86', fg: '#ffffff' },
  *   },
  *
- * `live`, `video`, `steps`, `broke` and `limits` are optional and appear when filled in.
+ * `live`, `liveLabel`, `video`, `steps`, `broke` and `limits` are optional and appear when filled in.
  */
 export type WorldId = string;
 
@@ -36,12 +36,76 @@ export interface World {
   stack: string[];
   code: string;
   live?: string;
+  /** Button text when `live` is not an app. */
+  liveLabel?: string;
   video?: string;
   /** Background and text colour for the row and page. */
   colors?: { bg: string; fg: string };
 }
 
 export const WORLDS: World[] = [
+  {
+    id: 'provefix',
+    slug: 'provefix',
+    name: 'Provefix',
+    verb: 'Fix a bug with proof',
+    headline: 'Does the fix\nreally work?',
+    intro:
+      'Label a GitHub issue and Provefix writes a failing test, then a fix. It opens a draft pull request only if a second machine can repeat the proof.',
+    steps: [
+      { name: 'Label', detail: 'Someone who can write to the repository adds the label' },
+      { name: 'Test', detail: 'Write a test that fails on the original code, then lock it' },
+      { name: 'Fix', detail: 'An open model writes a patch inside a sandbox' },
+      { name: 'Prove', detail: 'A fresh machine without any AI repeats every check', key: true },
+      { name: 'Publish', detail: 'Open a draft pull request, or say how far it got' },
+    ],
+    broke: [
+      {
+        problem: 'An extra test could show a fix was wrong, and if the second model then gave no answer, the fix was still called proven.',
+        fix: 'A failing extra test now counts, unless the second model says the test itself is wrong.',
+      },
+      {
+        problem: 'A fix that only memorised the values in the test got past every fixed rule.',
+        fix: 'The rules now refuse a list copied from the test, and conditions on two of its values.',
+      },
+    ],
+    limits:
+      'On 30 real Python bugs it fixed 2 and opened 1 wrong pull request out of 3. The small models run on free machines, and most runs hit the 20 minute limit.',
+    stack: ['Python', 'Pydantic AI', 'tree-sitter', 'llama.cpp', 'GitHub Actions', 'bubblewrap', 'React', 'TypeScript'],
+    code: 'https://github.com/DhavalXHub/provefix',
+    live: 'https://dhavalxhub.github.io/provefix/',
+    liveLabel: 'See real runs',
+  },
+  {
+    id: 'personalgpt',
+    slug: 'personalgpt',
+    name: 'PersonalGPT',
+    verb: 'Keep a GPT on a laptop',
+    headline: 'Where do your\nfiles go?',
+    intro:
+      'PersonalGPT is a private assistant that runs on one laptop and answers from your own files. It also includes Forge, a GPT I wrote and trained from scratch with AI help.',
+    steps: [
+      { name: 'Add', detail: 'Choose a folder for it to read' },
+      { name: 'Search', detail: 'Match by meaning and by words, then rerank' },
+      { name: 'Answer', detail: 'A local model links sentences to their passages' },
+      { name: 'Guard', detail: 'Tool calls that come from text inside a document are refused', key: true },
+      { name: 'Approve', detail: 'Anything that changes something waits for you' },
+    ],
+    broke: [
+      {
+        problem: 'Links in answers were clickable, so a link planted in a document could send words from your files to a web address.',
+        fix: 'Links and images are now shown as plain text with their target.',
+      },
+      {
+        problem: 'Reading files during a chat used more GPU memory than I had planned for.',
+        fix: 'Moving that work to the processor made it about 35 times slower, so it stays on the GPU and I wrote the limit down.',
+      },
+    ],
+    limits:
+      'Only 75% of answers from files carry a citation, and voice works in English only. It is built for Windows, and the trained weights are not in the repository.',
+    stack: ['Python', 'PyTorch', 'FastAPI', 'llama.cpp', 'SQLite', 'React', 'TypeScript', 'Whisper'],
+    code: 'https://github.com/DhavalXHub/PersonalGPT',
+  },
   {
     id: 'rolevani',
     slug: 'rolevani',

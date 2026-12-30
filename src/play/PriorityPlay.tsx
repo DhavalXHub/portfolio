@@ -29,6 +29,7 @@ function RoadView({ value }: { value: RoadCase }) {
     const c = canvas.getContext('2d')!;
     const draw = () => {
       const { width: w, height: h } = canvas.getBoundingClientRect();
+      if (!w || !h) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
